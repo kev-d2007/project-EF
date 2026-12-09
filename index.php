@@ -21,8 +21,8 @@ $functies = [
 ];
 
 $pagina = $_GET["pagina"] ?? "Home";
-$menu = ["Home", "Vragenlijst", "Mijn resultaten", "Ontwikkeling", "Reflectie", "Klasoverzicht", "Studenten", "Interventies", "Rapportages"];
-$icons = ["⌂", "▤", "▥", "↗", "▱", "♟", "♟", "◎", "▤"];
+$menu = ["Home", "Vragenlijst", "Mijn resultaten", "Ontwikkeling", "Klasoverzicht", "Studenten", "Interventies", "Rapportages"];
+$icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -57,7 +57,7 @@ $icons = ["⌂", "▤", "▥", "↗", "▱", "♟", "♟", "◎", "▤"];
                 <a class="nav-link <?= $pagina === $item ? 'active' : '' ?>" href="?pagina=<?= urlencode($item) ?>">
                     <span class="nav-icon"><?= $icons[$i] ?></span><span><?= htmlspecialchars($item) ?></span>
                 </a>
-                <?php if ($i === 4): ?><div class="nav-divider"></div><?php endif; ?>
+                <?php if ($i === 3): ?><div class="nav-divider"></div><?php endif; ?>
             <?php endforeach; ?>
         </nav>
         <div class="sidebar-foot">DELTION COLLEGE<br><small>Doorzetten loont</small></div>
@@ -117,9 +117,6 @@ $icons = ["⌂", "▤", "▥", "↗", "▱", "♟", "♟", "◎", "▤"];
                 </section>
                 <section class="insight-card growth">
                     <span class="insight-icon">◎</span><div><h3>Mijn ontwikkelpunten</h3><ul><li>Planning</li><li>Timemanagement</li></ul></div>
-                </section>
-                <section class="insight-card next">
-                    <span class="insight-icon">⚑</span><div><h3>Mijn volgende stap</h3><p>Ik ga tijdens de komende oefeningen bewust werken aan het vooraf plannen van mijn taken en het bewaken van mijn tijd.</p></div>
                 </section>
             </aside>
         </section>
