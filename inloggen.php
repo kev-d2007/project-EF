@@ -63,6 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <h1>Inloggen</h1>
 
     <p>Log in om verder te gaan</p>
+    <p>Inloggen en registreren is mogelijk<p>
 
     <form method="post">
 
