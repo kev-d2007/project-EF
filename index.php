@@ -1,4 +1,28 @@
 <?php
+session_start();
+
+if (isset($_GET["uitloggen"])) {
+    session_unset();
+    session_destroy();
+
+    if (file_exists("inloggen.php")) {
+        header("Location: inloggen.php");
+    } else {
+        header("Location: index.php");
+    }
+    exit;
+}
+
+
+if (!isset($_SESSION["user_id"])) {
+    if (file_exists("inloggen.php")) {
+        header("Location: inloggen.php");
+    } else {
+        header("Location: index.php");
+    }
+    exit;
+}
+
 $student = [
     "naam" => "Mijn ontwikkeling",
     "opleiding" => "Executieve functies – Mijn opleiding",
@@ -15,7 +39,7 @@ $functies = [
     ["naam" => "Planning", "score" => 2.0, "kleur" => "oranje"],
     ["naam" => "Organisatie", "score" => 4.0, "kleur" => "groen"],
     ["naam" => "Timemanagement", "score" => 2.0, "kleur" => "oranje"],
-    ["naam" => "Doorzettingsvermogen", "score" => 5.0, "kleur" => "groen"],
+    ["naam" => "Doorzettingsvermogen", "score" => 4.0, "kleur" => "groen"],
     ["naam" => "Flexibiliteit", "score" => 4.0, "kleur" => "groen"],
     ["naam" => "Metacognitie", "score" => 3.0, "kleur" => "geel"],
 ];
@@ -46,7 +70,6 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
         <div class="tool"><span class="tool-icon">▥</span><strong>Analyseren</strong><small>Inzicht in scores<br>en ontwikkeling</small></div>
     </div>
 </header>
-<!-- scrollbalk voor vragenlijst -->
 <main class="<?= $pagina === 'vragenlijst' ? 'scrollable' : '' ?>">
 
 <div class="app">
@@ -57,10 +80,30 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
                 <a class="nav-link <?= $pagina === $item ? 'active' : '' ?>" href="?pagina=<?= urlencode($item) ?>">
                     <span class="nav-icon"><?= $icons[$i] ?></span><span><?= htmlspecialchars($item) ?></span>
                 </a>
-                <?php if ($i === 3): ?><div class="nav-divider"></div><?php endif; ?>
+                <?php if ($i === 3 || $i === 7): ?><div class="nav-divider"></div><?php endif; ?>
             <?php endforeach; ?>
         </nav>
-        <div class="sidebar-foot">DELTION COLLEGE<br><small>Doorzetten loont</small></div>
+        
+        <?php if (file_exists("inloggen.php")): ?>
+            <div style="padding: 0 8px 10px;">
+                <a class="nav-link" href="?uitloggen=1">
+                    <span class="nav-icon">⇥</span>
+                    <span>Uitloggen</span>
+                </a>
+            </div>
+        <?php endif; ?>
+        <div style="padding: 0px 15px; color: #e4d8ef; font-size: 12px; line-height: 1.5;">
+            Ingelogd als<br>
+            <strong>
+                <?= htmlspecialchars($_SESSION["voornaam"]) ?>
+                <?= htmlspecialchars($_SESSION["achternaam"]) ?>
+            </strong><br>
+            <?= htmlspecialchars($_SESSION["status"]) ?>
+        </div>
+        <div class="sidebar-foot">
+            DELTION COLLEGE<br>
+            <small>Doorzetten loont</small>
+        </div>
     </aside>
 
     <main class="main">
@@ -76,7 +119,7 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
                         <h2><?= htmlspecialchars($student["naam"]) ?></h2>
                         <p><?= htmlspecialchars($student["opleiding"]) ?></p>
                         <div class="quick-stats">
-                            <div class="stat-card"><span class="stat-icon star">☆</span><div><small>Mijn gemiddelde</small><strong><?= htmlspecialchars($student["gemiddelde"]) ?><em> / 5</em></strong></div></div>
+                            <div class="stat-card"><span class="stat-icon star">☆</span><div><small>Mijn gemiddelde</small><strong><?= htmlspecialchars($student["gemiddelde"]) ?><em> / 4</em></strong></div></div>
                             <div class="stat-card"><span class="stat-icon calendar">▦</span><div><small>Meetmoment</small><strong><?= htmlspecialchars($student["meetmoment"]) ?><em><br>Tussenmeting</em></strong></div></div>
                         </div>
                     </div>
@@ -87,7 +130,7 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
                     <?php foreach ($functies as $functie): ?>
                     <div class="score-row">
                         <span class="score-name"><?= htmlspecialchars($functie["naam"]) ?></span>
-                        <div class="bar"><span class="<?= htmlspecialchars($functie["kleur"]) ?>" style="width: <?= ($functie["score"] / 5) * 100 ?>%"></span></div>
+                        <div class="bar"><span class="<?= htmlspecialchars($functie["kleur"]) ?>" style="width: <?= ($functie["score"] / 4) * 100 ?>%"></span></div>
                         <strong><?= number_format($functie["score"], 1, ",", "") ?></strong>
                     </div>
                     <?php endforeach; ?>
@@ -99,7 +142,7 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
                     <h3>Mijn ontwikkeling</h3>
                     <p class="muted">Score per meetmoment</p>
                     <div class="chart">
-                        <div class="y-labels"><span>5,0</span><span>4,5</span><span>4,0</span><span>3,5</span><span>3,0</span><span>2,5</span><span>2,0</span></div>
+                        <div class="y-labels"><span>4,0</span><span>3,5</span><span>3,0</span><span>2,5</span><span>2,0</span></div>
                         <div class="chart-area">
                             <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                             <svg viewBox="0 0 300 180" preserveAspectRatio="none" role="img" aria-label="Grafiek: score stijgt van 3 naar 4">
@@ -115,8 +158,8 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
                 <section class="insight-card strengths">
                     <span class="insight-icon">✓</span><div><h3>Mijn sterke punten</h3><ul><li>Doorzettingsvermogen</li><li>Reactie-inhibitie</li><li>Volgehouden aandacht</li></ul></div>
                 </section>
-                <section class="insight-card growth">
-                    <span class="insight-icon">◎</span><div><h3>Mijn ontwikkelpunten</h3><ul><li>Planning</li><li>Timemanagement</li></ul></div>
+                <section class="insight-card weaknesses">
+                    <span class="insight-icon">◎</span><div><h3>Mijn zwakke punten</h3><ul><li>Planning</li><li>Timemanagement</li></ul></div>
                 </section>
             </aside>
         </section>
