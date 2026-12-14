@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $voornaam = trim($_POST["voornaam"]);
     $achternaam = $_POST["achternaam"];
     $wachtwoord = $_POST["wachtwoord"];
-    $klas = $_POST["klas"];
+    $klas = $_POST["klas"] ?? "";
 
     $hashedPassword = password_hash($wachtwoord, PASSWORD_DEFAULT);
 
@@ -47,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <h1>Account aanmaken</h1>
 
-    <p>Gebruik bij voorkeur je schoolmailadres</p>
+    <p>Gebruik je schoolmailadres</p>
 
     <form method="post">
 
@@ -74,13 +74,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             name="wachtwoord"
             placeholder="Wachtwoord"
             required>
-        
-        <input
-            type="text"
-            name="klas"
-            placeholder="Klas"
-            required>
-
         <button class="login-btn" type="submit">
             Account aanmaken
         </button>
