@@ -590,12 +590,12 @@ td input[type="radio"] {
     color: #283d2b;
 }
 
-.growth {
-    background: #fbe9dc;
-    color: #dc782d;
+.weaknesses {
+    background: #fbdcdc;
+    color: #d7220e;
 }
 
-.growth h3 {
+.weaknesses h3 {
     color: #3d302b;
 }
 
@@ -867,4 +867,78 @@ footer span {
     .crumb {
         font-size: 11px;
     }
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #48236d, #351451);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.login-card h1 {
+    margin-top: 0;
+    color: var(--purple);
+    text-align: center;
+}
+
+.login-card p {
+    color: #666;
+    text-align: center;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--orange);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    opacity: .9;
+}
+
+.secondary-btn {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--purple);
+    border-radius: 8px;
+    background: white;
+    color: var(--purple);
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.secondary-btn:hover {
+    background: #f4f0f8;
 }
