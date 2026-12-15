@@ -83,7 +83,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <h1>Account aanmaken</h1>
 
-    <p>Gebruik bij voorkeur je schoolmailadres</p>
+    <p>Gebruik je schoolmailadres</p>
+    <p class="<?php echo $class; ?>" style="color: red;">
+        <?php echo $melding; ?>
+    </p>
 
     <form method="post">
 
