@@ -942,3 +942,30 @@ footer span {
 .secondary-btn:hover {
     background: #f4f0f8;
 }
+
+.infoherhaal {
+    animation: knipper 2s forwards;
+}
+
+@keyframes knipper {
+    0%, 16.6%   { color: #48236d; }
+    16.6%, 33.3% { color: #d7220e; }
+
+    33.3%, 50% { color: #48236d; }
+    50%, 66.6% { color: #d7220e; }
+
+    66.6%, 83.3% { color: #48236d; }
+    83.3%, 100% { color: #d7220e; }
+}
+
+.login-page {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("fotos/login-achtergrond.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

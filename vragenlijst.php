@@ -9,6 +9,7 @@
         <input type="text" name="klas" required>
     </label><br>
     <?php
+    require_once 'auth.php';
 
     $options = [
         "nooit",

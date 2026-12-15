@@ -4,10 +4,24 @@ session_start();
 
 require_once "db.php";
 $conn = new mysqli($db_host, $db_user, $db_pass, $db_name);
+$color = "#d7220e";
+$class = "info";
+$melding = "";
 
-if (isset($_SESSION["user_id"])) {
-    header("Location: index.php");
-    exit;
+if (isset($_GET['error'])) {
+    if ($_GET['error'] === 'gebruiker_niet_gevonden') {
+        $melding = "Gebruiker bestaat niet meer.";
+    }
+    elseif ($_GET['error'] === 'gebruiker_aangemaakt') {
+        $color = "#0e9d22";
+        $melding = "Gebruiker succesvol aangemaakt. Log in met je nieuwe account.";
+    }
+    elseif ($_GET['error'] === 'onjuiste_inloggegevens') {
+        $melding = "Onjuiste inloggegevens. Probeer het opnieuw.";
+    }
+    elseif ($_GET['error'] === 'onjuiste_inloggegevens_2') {
+        $melding = "Onjuiste inloggegevens. Probeer het opnieuw.";
+    }
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -45,7 +59,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    echo "Verkeerde gebruikersnaam of wachtwoord.";
+    if (str_contains($_SERVER['REQUEST_URI'], 'error=onjuiste_inloggegevens')) {
+        $_SESSION["email"] = $email;
+        header("Location: inloggen.php?error=onjuiste_inloggegevens_2");
+    }
+    else {
+        $_SESSION["email"] = $email;
+        header("Location: inloggen.php?error=onjuiste_inloggegevens");
+    }
 }
 ?>
 
@@ -63,7 +84,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <h1>Inloggen</h1>
 
     <p>Log in om verder te gaan</p>
-    <p>Inloggen en registreren is mogelijk<p>
+    <p>Inloggen en registreren is mogelijk</p>
+    <?php
+        if (isset($_GET['error'])) {
+            if ($_GET['error'] === 'onjuiste_inloggegevens_2') {
+                $class .= "herhaal";
+            }
+        }
+    ?>
+    <p class="<?php echo $class; ?>" style="color: <?php echo $color; ?>">
+        <?php echo $melding; ?>
+    </p>
 
     <form method="post">
 
@@ -71,6 +102,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             type="email"
             name="email"
             placeholder="E-mailadres"
+            value="<?php echo htmlspecialchars($_SESSION['email'] ?? ''); ?>"
             required>
 
         <input
