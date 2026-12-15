@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once 'auth.php';
 
 if (isset($_GET["uitloggen"])) {
     session_unset();
@@ -44,6 +45,8 @@ $functies = [
     ["naam" => "Metacognitie", "score" => 3.0, "kleur" => "geel"],
 ];
 
+$status = $_SESSION["status"] ?? "leerling";
+
 $pagina = $_GET["pagina"] ?? "Home";
 $menu = ["Home", "Vragenlijst", "Mijn resultaten", "Ontwikkeling", "Klasoverzicht", "Studenten", "Interventies", "Rapportages"];
 $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
@@ -76,11 +79,19 @@ $icons = ["⌂", "▤", "▥", "↗", "♟", "♟", "◎", "▤"];
     <aside class="sidebar">
         <div class="side-brand"><span class="shield">◆</span><strong>Executieve<br>Functies</strong></div>
         <nav>
-            <?php foreach ($menu as $i => $item): ?>
-                <a class="nav-link <?= $pagina === $item ? 'active' : '' ?>" href="?pagina=<?= urlencode($item) ?>">
-                    <span class="nav-icon"><?= $icons[$i] ?></span><span><?= htmlspecialchars($item) ?></span>
-                </a>
-                <?php if ($i === 3 || $i === 7): ?><div class="nav-divider"></div><?php endif; ?>
+            <?php foreach ($menu as $i => $item):
+                if ($i <= 3): ?>
+                    <a class="nav-link <?= $pagina === $item ? 'active' : '' ?>" href="?pagina=<?= urlencode($item) ?>">
+                        <span class="nav-icon"><?= $icons[$i] ?></span><span><?= htmlspecialchars($item) ?></span>
+                    </a>
+                <?php elseif ($i > 3 && $i <= 7 && $status != "leerling"): ?>
+                    <a class="nav-link <?= $pagina === $item ? 'active' : '' ?>" href="?pagina=<?= urlencode($item) ?>">
+                        <span class="nav-icon"><?= $icons[$i] ?></span><span><?= htmlspecialchars($item) ?></span>
+                    </a>
+                <?php endif; ?>
+                <?php if ($i === 3): ?><div class="nav-divider"></div>
+                <?php endif; ?>
+                <?php if ($i === 7 && $status != "leerling"): ?><div class="nav-divider"></div><?php endif; ?>
             <?php endforeach; ?>
         </nav>
         
