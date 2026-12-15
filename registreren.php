@@ -27,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $voornaam = trim($_POST["voornaam"]);
     $achternaam = $_POST["achternaam"];
     $wachtwoord = $_POST["wachtwoord"];
+    $klas = $_POST["klas"] ?? "";
 
     $hashedPassword = password_hash($wachtwoord, PASSWORD_DEFAULT);
     $check = $conn->prepare("
@@ -115,7 +116,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             name="wachtwoord"
             placeholder="Wachtwoord"
             required>
-
         <button class="login-btn" type="submit">
             Account aanmaken
         </button>
