@@ -1,7 +1,6 @@
 <?php
-session_start();
-
 require_once 'db.php';
+$conn = new mysqli($db_host, $db_user, $db_pass, $db_name);
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: inloggen.php");
